@@ -1,5 +1,7 @@
 #include "Player.h"
 #include "Room.h"
+#include "Inventory.h"
+#include "Item.h"
 
 Player::Player()
 {
@@ -18,6 +20,10 @@ int Player::getX()
 int Player::getY()
 {
     return this->y;
+}
+
+Inventory& Player:: getInventory(){
+    return this->inventory;
 }
 
 bool Player::move(char direction, Room *room)
@@ -57,4 +63,14 @@ bool Player::move(char direction, Room *room)
     }
 
     return false;
+}
+
+void Player::getItem(Room * r, int x, int y){
+    Item itemFromMap = r->takeItem(x,y);
+    Item * item = new Item(itemFromMap.getId(),itemFromMap.getName());
+    this->inventory.addItem(item);
+}
+
+void Player::printPlayerInventory(){
+     inventory.printInventory();
 }

@@ -13,7 +13,7 @@ private:
     int height;
 
 public:
-    Room(int x, int y, Player *player);
+    Room(int width, int height, Player *player);
     ~Room();
     void draw();
     bool canMove(int x, int y);

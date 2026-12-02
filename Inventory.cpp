@@ -28,15 +28,47 @@ bool Inventory::addItem(Item *i)
 
 void Inventory::removeItem(char id){
     bool deleted = false;
-    for(int x=0; x< count;x++){
+    for(int x=0; x< count;x++){ 
         if(this->items[x]->getId()==id){
             delete this->items[x];
             this->items[x] = nullptr;
             deleted = true;
         }
-    }
     
-    if(deleted == true){
-        this->items[x - 1] = this->items[x];
+        if(deleted == true){
+            this->items[x - 1] = this->items[x];
+            this->items[x] = nullptr;
+        }
+    }
+
+    if (deleted == true){
+        count -= 1;
+    }
+}
+bool Inventory::hasItem(char id){
+    for(int x = 0; x<count; x++){
+        if( this->items[x]->getId()==id){
+            return true;
+        }
+    }
+    return false;
+}
+
+Inventory::Inventory(){
+    this->count = 0;
+    this->arrayCapacity = 2;
+    this->items = new Item*[arrayCapacity];
+}
+
+Inventory:: ~Inventory(){
+    for(int x = 0; x < count ; x++){
+        delete this->items[x];
+    }
+    delete[] this->items;
+}
+
+void Inventory::printInventory(){
+    for(int x=0; x < count; x++) {
+        std::cout << this->items[x]->getName() << std::endl;
     }
 }

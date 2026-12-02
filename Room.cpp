@@ -5,25 +5,26 @@
 #include "Item.h"
 using namespace std;
 
-Room::Room(int x, int y, Player *player)
+Room::Room(int width, int height, Player *player)
 { // Player * player tracks the player
 
     // x is the number of rows, y is the number of columns
-    this->map = new char *[y];
+  
     this->player = player;
-    this->width = x;
-    this->height = y;
+    this->width = width;
+    this->height = height;
+    this->map = new char *[height];
 
-    for (int outerCounter = 0; outerCounter < y; outerCounter++)
+    for (int outerCounter = 0; outerCounter < height; outerCounter++)
     {
-        this->map[outerCounter] = new char[x]; // create rows
-        for (int innerCounter = 0; innerCounter < x; innerCounter++)
-        { // create columns
-            if (outerCounter == 0 || outerCounter == (y - 1) || innerCounter == 0 || innerCounter == (x - 1))
+        this->map[outerCounter] = new char[width]; 
+        for (int innerCounter = 0; innerCounter < width; innerCounter++)
+        { 
+            if (outerCounter == 0 || outerCounter == (height - 1) || innerCounter == 0 || innerCounter == (width - 1))
             {
                 this->map[outerCounter][innerCounter] = '#';
             }
-            else if (rand() % 8 == 0 && outerCounter > 1 && outerCounter < (y - 2) && innerCounter > 1 && innerCounter < (x - 2))
+            else if (rand() % 8 == 0 && outerCounter > 1 && outerCounter < (height - 2) && innerCounter > 1 && innerCounter < (width - 2))
             { // create inside walls randonly
                 this->map[outerCounter][innerCounter] = '#';
             }
@@ -45,15 +46,11 @@ Room::~Room()
 }
 
 bool Room::canMove(int x, int y)
-{
-    if (map[y][x] != '#')
-    {
-        return true;
-    }
-    else
-    {
+{   
+    if ( x < 0 || x >= this->width || y < 0 || y >= height || map[y][x] == '#'){
         return false;
     }
+    return true;
 }
 
 void Room::draw()
