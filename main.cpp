@@ -23,26 +23,26 @@ int main()
     cout << "d : right " << endl;
     cout << endl;
 
-    while (rows < 3)
+    while (rows < 5)
     {
         cout << "Enter the number of rows: ";
         cin >> rows;
         cout << endl;
 
-        if (rows < 3)
+        if (rows < 5)
         {
-            cout << "The map requires minimum of 3 rows. Try again. " << endl;
+            cout << "The map requires minimum of 5 rows. Try again. " << endl;
         }
     }
 
-    while (columns < 3)
+    while (columns < 5)
     {
         cout << "Enter the number of columns: ";
         cin >> columns;
 
-        if (columns < 3)
+        if (columns < 5)
         {
-            cout << "The map requires minimum of 3 columns. Try again. " << endl;
+            cout << "The map requires minimum of 5 columns. Try again. " << endl;
         }
     }
 
@@ -51,10 +51,28 @@ int main()
 
 
     Item key('k',"key");
-    room.placeItem(&key,2,2);
+    bool isKeyInMap = false;
+
+    while (isKeyInMap == false){
+        int kx = 1 + rand() % (columns - 2); //generates a random number for x position inside the walls
+        int ky = 1 + rand() % (rows - 2); //generates a random number for y position inside the walls
+        if (!(kx == 1 && ky == 1) && room.tileAt(kx, ky) == ' '){
+            room.placeItem(&key, kx, ky);
+            isKeyInMap = true;
+        }
+    }
 
     Item potion('p',"potion");
-    room.placeItem(&potion,4,4);
+    bool isPotionInMap = false;
+
+    while (isPotionInMap == false){
+        int px = 1 + rand() % (columns - 2); 
+        int py = 1 + rand() % (rows - 2); 
+        if (!(px == 1 && py == 1) && room.tileAt(px, py) == ' '){
+            room.placeItem(&potion, px, py);
+            isPotionInMap = true;
+        }
+    }
 
     bool isRunning = true;
 
