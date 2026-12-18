@@ -3,6 +3,7 @@
 #include "Room.h"
 #include "Player.h"
 #include "Item.h"
+#include "Door.h"
 using namespace std;
 
 Room::Room(int width, int height, Player *player)
@@ -14,6 +15,7 @@ Room::Room(int width, int height, Player *player)
     this->width = width;
     this->height = height;
     this->map = new char *[height];
+    this->door = nullptr;
 
     for (int outerCounter = 0; outerCounter < height; outerCounter++)
     {
@@ -50,6 +52,10 @@ bool Room::canMove(int x, int y)
     if ( x < 0 || x >= this->width || y < 0 || y >= height || map[y][x] == '#'){
         return false;
     }
+    if (this->door != nullptr && x == this->door->getX(this) && y == this->door->getY(this))
+    {
+        return false;
+    }
     return true;
 }
 
@@ -63,6 +69,12 @@ void Room::draw()
             {
                 cout << '@';
             }
+            else if (this->door != nullptr &&
+                     innerCounter == this->door->getX(this) &&
+                     outerCounter == this->door->getY(this))
+            {
+                cout << '+';
+            }
             else
             {
                 cout << this->map[outerCounter][innerCounter];
@@ -71,6 +83,7 @@ void Room::draw()
         cout << endl;
     }
 }
+
 
 void Room::placeItem(Item *i, int x, int y)
 {
@@ -87,4 +100,12 @@ Item Room::takeItem(int x, int y)
 char Room::tileAt(int x, int y)
 {
     return this->map[y][x];
+}
+
+void Room::setDoor(Door* door){
+    this->door = door;
+}
+
+Door* Room::getDoor() const {
+    return this->door;
 }

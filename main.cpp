@@ -5,6 +5,7 @@
 #include "Player.h"
 #include "Inventory.h"
 #include "Item.h"
+#include "Door.h"
 
 using namespace std;
 
@@ -13,8 +14,8 @@ int main()
 
     srand(time(0));
 
-    int rows = 0;
-    int columns = 0;
+    //int rows = 0;
+    //int columns = 0;
 
     cout << "Controls: " << endl;
     cout << "w : up " << endl;
@@ -23,7 +24,7 @@ int main()
     cout << "d : right " << endl;
     cout << endl;
 
-    while (rows < 5)
+    /*while (rows < 5)
     {
         cout << "Enter the number of rows: ";
         cin >> rows;
@@ -44,20 +45,28 @@ int main()
         {
             cout << "The map requires minimum of 5 columns. Try again. " << endl;
         }
-    }
+    }*/
 
     Player player;
-    Room room(columns, rows, &player);
+    //Room room(columns, rows, &player);
 
+    Room lobby(9, 5, &player);
+    Room gallery(7, 5, &player);
+    Door door(&lobby, 8, 2, &gallery, 0, 2);
+    lobby.setDoor(&door);
+    gallery.setDoor(&door);
+
+
+    Room* currentRoom = &lobby;
 
     Item key('k',"key");
     bool isKeyInMap = false;
 
     while (isKeyInMap == false){
-        int kx = 1 + rand() % (columns - 2); //generates a random number for x position inside the walls
-        int ky = 1 + rand() % (rows - 2); //generates a random number for y position inside the walls
-        if (!(kx == 1 && ky == 1) && room.tileAt(kx, ky) == ' '){
-            room.placeItem(&key, kx, ky);
+        int kx = 1 + rand() % 7;
+        int ky = 1 + rand() % 3;
+        if (!(kx == 1 && ky == 1) && lobby.tileAt(kx, ky) == ' '){
+            lobby.placeItem(&key, kx, ky);
             isKeyInMap = true;
         }
     }
@@ -66,10 +75,10 @@ int main()
     bool isPotionInMap = false;
 
     while (isPotionInMap == false){
-        int px = 1 + rand() % (columns - 2); 
-        int py = 1 + rand() % (rows - 2); 
-        if (!(px == 1 && py == 1) && room.tileAt(px, py) == ' '){
-            room.placeItem(&potion, px, py);
+        int px = 1 + rand() % 7;
+        int py = 1 + rand() % 3;
+        if (!(px == 1 && py == 1) && lobby.tileAt(px, py) == ' '){
+            lobby.placeItem(&potion, px, py);
             isPotionInMap = true;
         }
     }
@@ -80,7 +89,7 @@ int main()
 
     while (isRunning)
     {
-        room.draw();
+        currentRoom->draw();
         
         char input;
 
@@ -98,10 +107,10 @@ int main()
         }
         else
         {
-            player.move(input, &room);
+            player.move(input, currentRoom);
             //player and item overlap on the tile before the item get picked up, so getX and getY from player class also returns the item location
-            if (room.tileAt(player.getX(),player.getY()) == 'k'|| room.tileAt(player.getX(),player.getY()) == 'p' ){
-                player.getItem(&room, player.getX(), player.getY());
+            if (currentRoom->tileAt(player.getX(),player.getY()) == 'k'|| currentRoom->tileAt(player.getX(),player.getY()) == 'p' ){
+                player.getItem(currentRoom, player.getX(), player.getY());
                 cout << "New item added!" << endl;
                 //getItem adds item into the inventory
             }

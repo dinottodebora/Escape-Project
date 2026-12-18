@@ -4,6 +4,8 @@
 #include "Player.h"
 #include "Item.h"
 
+class Door;
+
 class Room
 {
 private:
@@ -11,6 +13,7 @@ private:
     char **map; // map is a variable that holds the memory address of a set of lists that hold char in it
     int width;
     int height;
+    Door* door;
 
 public:
     Room(int width, int height, Player *player);
@@ -20,6 +23,8 @@ public:
     char tileAt(int x,int y);
     void placeItem(Item * i, int x, int y);
     Item takeItem(int x, int y);
+    void setDoor(Door* door);
+    Door* getDoor() const;
 };
 
 #endif
