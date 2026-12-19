@@ -6,6 +6,7 @@
 #include "Inventory.h"
 #include "Item.h"
 #include "Door.h"
+#include "KeyLock.h"
 
 using namespace std;
 
@@ -53,6 +54,8 @@ int main()
     Room lobby(9, 5, &player);
     Room gallery(7, 5, &player);
     Door door(&lobby, 8, 2, &gallery, 0, 2);
+    KeyLock doorLock('k');
+    door.setLock(&doorLock);
     lobby.setDoor(&door);
     gallery.setDoor(&door);
 
@@ -87,6 +90,7 @@ int main()
 
     cout << endl;
 
+
     while (isRunning)
     {
         currentRoom->draw();
@@ -107,22 +111,42 @@ int main()
         }
         else
         {
-            player.move(input, currentRoom);
-            //player and item overlap on the tile before the item get picked up, so getX and getY from player class also returns the item location
-            if (currentRoom->tileAt(player.getX(),player.getY()) == 'k'|| currentRoom->tileAt(player.getX(),player.getY()) == 'p' ){
+            bool playerMoved = player.move(input, currentRoom);
+
+            if (playerMoved == false)
+            {
+                Door* door = currentRoom->getDoor();
+                Room* nextRoom = currentRoom;
+
+                if (door != nullptr)
+                {
+                    nextRoom = door->goThrough(player, currentRoom, input);
+                }
+
+                if (nextRoom == currentRoom)
+                {
+                    cout << "You can't go that way." << endl;
+                }
+                else
+                {
+                    currentRoom = nextRoom;
+                }
+            }
+
+            // player and item overlap on the tile before the item get picked up, so getX and getY from player class also returns the item location
+            if (currentRoom->tileAt(player.getX(), player.getY()) == 'k' || currentRoom->tileAt(player.getX(), player.getY()) == 'p')
+            {
                 player.getItem(currentRoom, player.getX(), player.getY());
                 cout << "New item added!" << endl;
-                //getItem adds item into the inventory
+                // getItem adds item into the inventory
             }
-            cout << "Inventory :" ;
+
+            cout << "Inventory :";
             cout << endl;
             player.printPlayerInventory();
-            
-        
+
             cout << endl;
             cout << endl;
         }
     }
-
-    return 0;
 }

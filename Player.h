@@ -24,6 +24,8 @@ public:
     bool move(char direction, Room * room);
     void getItem(Room * r, int x,int y);
     void printPlayerInventory();
+    void placeAt(int x, int y);
+    bool hasItem(char id);
 };
 
 #endif
